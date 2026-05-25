@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>Rock Paper Scissors</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('game') }}">Play</a></li>
+                    <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+                </ul>
+                <div class="nav-auth">
+                    {% if session.get('user_id') %}
+                        <span class="welcome-user">Welcome, {{ session.get('username', 'User') }}!</span>
+                        <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+                        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+                        <a href="{{ url_for('signup') }}" class="nav-btn primary">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="padding: 100px 2rem 60px;">
+        <div class="hero-container">
+            <h1>🏆 Leaderboard</h1>
+            <p>Top players in multiplayer Rock Paper Scissors</p>
+        </div>
+    </section>
+
+    <section class="features" style="padding: 60px 2rem;">
+        <div class="features-container">
+            <h2>Top Champions</h2>
+            
+            <!-- Debug: Show player count -->
+            <p style="color: #888; text-align: center;">Total Players: {{ leaderboard|length }}</p>
+            
+            {% if leaderboard and leaderboard|length > 0 %}
+            
+            <!-- Top 3 Champions Podium -->
+            <div style="display: flex; justify-content: center; align-items: flex-end; gap: 1.5rem; margin: 2rem 0 3rem; flex-wrap: wrap;">
+                
+                <!-- Rank 2 -->
+                {% if leaderboard|length > 1 %}
+                <div style="text-align: center; background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(100, 100, 100, 0.2)); padding: 1.5rem; border-radius: 12px; border: 2px solid silver; min-width: 180px;">
+                    <div style="font-size: 3rem;">🥈</div>
+                    <div style="color: #c0c0c0; font-size: 1.2rem; font-weight: bold;">{{ leaderboard[1].username }}</div>
+                    <div style="color: #4ecdc4; font-weight: bold;">{{ leaderboard[1].wins }} Wins</div>
+                    <div style="color: #888;">{{ leaderboard[1].total_games }} Games</div>
+                    <div style="color: #666; margin-top: 0.5rem;">RANK #2</div>
+                </div>
+                {% endif %}
+                
+                <!-- Rank 1 -->
+                <div style="text-align: center; background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(200, 150, 0, 0.2)); padding: 2rem; border-radius: 12px; border: 2px solid gold; min-width: 200px; transform: scale(1.1);">
+                    <div style="font-size: 4rem;">👑</div>
+                    <div style="color: #ffd700; font-size: 1.4rem; font-weight: bold;">{{ leaderboard[0].username }}</div>
+                    <div style="color: #4ecdc4; font-size: 1.2rem; font-weight: bold;">{{ leaderboard[0].wins }} Wins</div>
+                    <div style="color: #b0b0b0;">{{ leaderboard[0].total_games }} Games</div>
+                    {% if leaderboard[0].last_played %}
+                    <div style="color: #888; font-size: 0.8rem;">Last: {{ leaderboard[0].last_played }}</div>
+                    {% endif %}
+                    <div style="color: gold; font-weight: bold; margin-top: 0.5rem;">🏆 CHAMPION 🏆</div>
+                </div>
+                
+                <!-- Rank 3 -->
+                {% if leaderboard|length > 2 %}
+                <div style="text-align: center; background: linear-gradient(135deg, rgba(205, 127, 50, 0.2), rgba(150, 80, 30, 0.2)); padding: 1.5rem; border-radius: 12px; border: 2px solid #cd7f32; min-width: 180px;">
+                    <div style="font-size: 3rem;">🥉</div>
+                    <div style="color: #cd7f32; font-size: 1.2rem; font-weight: bold;">{{ leaderboard[2].username }}</div>
+                    <div style="color: #4ecdc4; font-weight: bold;">{{ leaderboard[2].wins }} Wins</div>
+                    <div style="color: #888;">{{ leaderboard[2].total_games }} Games</div>
+                    <div style="color: #666; margin-top: 0.5rem;">RANK #3</div>
+                </div>
+                {% endif %}
+                
+            </div>
+            
+            <!-- Complete Rankings Table -->
+            <h3 style="color: #ffffff; text-align: center; margin-bottom: 1rem; margin-top: 2rem;">Complete Rankings</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: rgba(42, 42, 42, 0.8); border-radius: 8px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: rgba(30, 30, 30, 0.95);">
+                            <th style="padding: 1rem; text-align: center; color: #ffffff;">Rank</th>
+                            <th style="padding: 1rem; text-align: left; color: #ffffff;">Player</th>
+                            <th style="padding: 1rem; text-align: center; color: #ffffff;">Email</th>
+                            <th style="padding: 1rem; text-align: center; color: #4ecdc4;">Wins 🏆</th>
+                            <th style="padding: 1rem; text-align: center; color: #ff6b6b;">Losses</th>
+                            <th style="padding: 1rem; text-align: center; color: #ffd700;">Ties</th>
+                            <th style="padding: 1rem; text-align: center; color: #ffffff;">Games</th>
+                            <th style="padding: 1rem; text-align: center; color: #ffffff;">Win Rate</th>
+                            <th style="padding: 1rem; text-align: center; color: #ffffff;">Last Played</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(min(3, leaderboard|length)) %}
+                        {% set player = leaderboard[i] %}
+                        {% set rank = i + 1 %}
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);{% if rank == 1 %} background: rgba(255, 215, 0, 0.15);{% elif rank == 2 %} background: rgba(192, 192, 192, 0.1);{% elif rank == 3 %} background: rgba(205, 127, 50, 0.1);{% endif %}">
+                            <td style="padding: 1rem; text-align: center; color: #ffffff; font-weight: bold;">
+                                {% if rank == 1 %}🥇{% elif rank == 2 %}🥈{% elif rank == 3 %}🥉{% else %}{{ rank }}{% endif %}
+                            </td>
+                            <td style="padding: 1rem; color: #ffffff; font-weight: 500;">
+                                {{ player.username }}
+                                {% if rank == 1 %}<span style="background: gold; color: #000; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; margin-left: 5px;">CHAMPION</span>{% endif %}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #b0b0b0;">{{ player.email }}</td>
+                            <td style="padding: 1rem; text-align: center; color: #4ecdc4; font-weight: bold;">{{ player.wins }}</td>
+                            <td style="padding: 1rem; text-align: center; color: #ff6b6b;">{{ player.losses if player.losses else 0 }}</td>
+                            <td style="padding: 1rem; text-align: center; color: #ffd700;">{{ player.ties if player.ties else 0 }}</td>
+                            <td style="padding: 1rem; text-align: center; color: #ffffff;">{{ player.total_games }}</td>
+                            <td style="padding: 1rem; text-align: center; color: #b0b0b0; font-weight: bold;">
+                                {% if player.total_games and player.total_games > 0 %}
+                                    {{ "%.1f"|format(player.wins / player.total_games * 100) }}%
+                                {% else %}
+                                    0%
+                                {% endif %}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #888;">
+                                {% if player.last_played %}{{ player.last_played }}{% else %}Never{% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            {% else %}
+            <div style="text-align: center; padding: 3rem; background: rgba(42, 42, 42, 0.8); border-radius: 8px; margin-top: 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
+                <h3 style="color: #ffffff; margin-bottom: 1rem;">No Games Played Yet</h3>
+                <p style="color: #b0b0b0; margin-bottom: 2rem;">Be the first to start playing multiplayer games!</p>
+                <a href="{{ url_for('game') }}" class="cta-button">Start Playing</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section style="padding: 60px 2rem; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>Climb the Ranks!</h2>
+            <p>Play multiplayer games to earn your place on the leaderboard. The more you win, the higher you climb!</p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="{{ url_for('game') }}" class="cta-button">Play Multiplayer</a>
+                <a href="{{ url_for('achievements') }}" class="cta-button" style="background: linear-gradient(45deg, #4ecdc4, #ff6b6b);">View Achievements</a>
+            </div>
+        </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

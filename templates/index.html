@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-page">
+    <header>
+        <nav class="navbar">
+<div class="nav-container">
+                <div class="logo">
+                    <h2><a href="{{ url_for('index') }}">🪨📄✂️ Rock Paper Scissors</a></h2>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        {% if session.get('user_id') %}
+                        <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+                        <li><a href="{{ url_for('achievements') }}">Achievements</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="nav-auth">
+                    {% if session.get('user_id') %}
+                        <span class="welcome-user">Welcome, {{ session.get('username', 'User') }}!</span>
+                        <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+                        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+                        <a href="{{ url_for('signup') }}" class="nav-btn primary">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Play Rock Paper Scissors Online</h1>
+            <p>Join millions of players in the ultimate strategy game. Challenge friends, track your stats, and climb the leaderboard.</p>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('game') }}" class="cta-button">Play Now</a>
+            {% else %}
+                <a href="{{ url_for('signup') }}" class="cta-button">Get Started</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="features-container">
+            <h2>Why Choose Rock Paper Scissors?</h2>
+            <div class="feature-grid">
+                <a href="{{ url_for('learn') }}" class="feature-item-link">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Easy to Learn</h3>
+                        <p>Simple rules, endless fun. Perfect for all ages. Learn the basics and master the game in minutes.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="feature-item-link">
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <h3>Track Progress</h3>
+                        <p>View detailed statistics and improve your game. Monitor wins, losses, and win rates over time.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('game') }}" class="feature-item-link">
+                    <div class="feature-item">
+                        <div class="feature-icon">👥</div>
+                        <h3>Multiplayer</h3>
+                        <p>Challenge friends and compete in tournaments. Real-time multiplayer matches with global players.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('achievements') }}" class="feature-item-link">
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Achievements</h3>
+                        <p>Earn badges and unlock new features as you play. Show off your skills with exclusive achievements.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <h2>About Rock Paper Scissors</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+                    Rock Paper Scissors is a timeless hand game that has been entertaining people for centuries. Originating from ancient China as "shoushiling," it evolved through various cultures and became the universal game we know today. The game's simplicity belies its strategic depth, making it perfect for quick decisions and competitive play.
+                </p>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.3rem;">Our Online Platform</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+                    Our modern online version brings this classic game to your browser with cutting-edge features designed for the digital age. Experience smooth gameplay, real-time multiplayer matches, comprehensive statistics tracking, and achievement systems that reward your progress.
+                </p>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.3rem;">Key Features</h3>
+                <ul style="color: #b0b0b0; line-height: 1.8; margin-bottom: 1.5rem;">
+                    <li><strong>Real-time Multiplayer:</strong> Challenge players from around the world instantly</li>
+                    <li><strong>Advanced Statistics:</strong> Track your wins, losses, and win rates over time</li>
+                    <li><strong>Achievement System:</strong> Unlock badges and milestones as you play</li>
+                    <li><strong>Practice Mode:</strong> Hone your skills against AI opponents</li>
+                    <li><strong>Global Leaderboards:</strong> Compete for the top spot worldwide</li>
+                    <li><strong>Dark Theme Design:</strong> Modern, eye-friendly interface inspired by professional gaming platforms</li>
+                </ul>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.3rem;">Why Choose Our Platform?</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+                    Unlike other Rock Paper Scissors games, our platform combines the simplicity of the classic game with modern gaming features. Whether you're a casual player looking for quick entertainment or a competitive gamer aiming for the top of the leaderboards, our platform provides the perfect environment for your gaming experience.
+                </p>
+
+                <p style="margin-bottom: 0; font-size: 1.1rem; line-height: 1.8;">
+                    Join millions of players worldwide and discover why Rock Paper Scissors remains one of the most beloved games in human history. Start playing today and become part of our growing community!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rock Paper Scissors</h3>
+                    <p>The ultimate online strategy game.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rock Paper Scissors Game. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

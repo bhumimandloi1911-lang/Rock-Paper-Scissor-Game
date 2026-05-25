@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Rock Paper Scissors - History & Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-page">
+    <header>
+        <nav class="navbar">
+<div class="nav-container">
+                <div class="logo">
+                    <h2><a href="{{ url_for('index') }}">🪨📄✂️ Rock Paper Scissors</a></h2>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="{{ url_for('index') }}#features">Features</a></li>
+                        <li><a href="{{ url_for('index') }}#about">About</a></li>
+                        {% if session.get('user_id') %}
+                        <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+                        <li><a href="{{ url_for('achievements') }}">Achievements</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="nav-auth">
+                    {% if session.get('user_id') %}
+                        <span class="welcome-user">Welcome, {{ session.get('username', 'User') }}!</span>
+                        <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+                        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+                        <a href="{{ url_for('signup') }}" class="nav-btn primary">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="padding: 100px 2rem 60px;">
+        <div class="hero-container">
+            <h1>About Rock Paper Scissors</h1>
+            <p>Discover the fascinating history and our modern platform</p>
+        </div>
+    </section>
+
+    <section class="features" style="padding: 60px 2rem;">
+        <div class="features-container">
+            <h2>Why Choose Our Platform</h2>
+            <div style="max-width: 1000px; margin: 0 auto; text-align: left; color: #b0b0b0; line-height: 1.8;">
+                <p style="margin-bottom: 2rem; font-size: 1.1rem;">
+                    Our online platform brings this timeless game into the digital age with cutting-edge features designed for modern gamers. We've combined the classic simplicity of Rock Paper Scissors with advanced technology to create an engaging, competitive experience.
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                    <div style="background: rgba(42, 42, 42, 0.8); padding: 2rem; border-radius: 12px; border: 1px solid #444;">
+                        <h3 style="color: #4ecdc4; margin-bottom: 1rem; font-size: 1.3rem;">Real-time Multiplayer</h3>
+                        <p style="color: #b0b0b0; line-height: 1.6;">
+                            Challenge players from around the world instantly with our WebSocket-powered real-time matchmaking system. No waiting, no delays - just pure competitive gaming.
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(42, 42, 42, 0.8); padding: 2rem; border-radius: 12px; border: 1px solid #444;">
+                        <h3 style="color: #4ecdc4; margin-bottom: 1rem; font-size: 1.3rem;">Advanced Analytics</h3>
+                        <p style="color: #b0b0b0; line-height: 1.6;">
+                            Track your performance with detailed statistics, win rates, and pattern analysis. Understand your playing style and improve your strategy over time.
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(42, 42, 42, 0.8); padding: 2rem; border-radius: 12px; border: 1px solid #444;">
+                        <h3 style="color: #4ecdc4; margin-bottom: 1rem; font-size: 1.3rem;">Achievement System</h3>
+                        <p style="color: #b0b0b0; line-height: 1.6;">
+                            Unlock badges and milestones as you play. From your first win to becoming a champion, every achievement celebrates your gaming journey.
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(42, 42, 42, 0.8); padding: 2rem; border-radius: 12px; border: 1px solid #444;">
+                        <h3 style="color: #4ecdc4; margin-bottom: 1rem; font-size: 1.3rem;">Global Community</h3>
+                        <p style="color: #b0b0b0; line-height: 1.6;">
+                            Join millions of players worldwide. Compete on global leaderboards, make friends, and be part of the largest Rock Paper Scissors community.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.4rem;">Technical Excellence</h3>
+                <ul style="color: #b0b0b0; line-height: 1.8; margin-bottom: 2rem;">
+                    <li><strong>Responsive Design:</strong> Play seamlessly on desktop, tablet, and mobile devices</li>
+                    <li><strong>Secure Authentication:</strong> Your data is protected with industry-standard security measures</li>
+                    <li><strong>Fast Performance:</strong> Optimized for speed with minimal latency</li>
+                    <li><strong>Cross-Platform:</strong> Works on all modern browsers and devices</li>
+                    <li><strong>Accessibility:</strong> Designed with inclusivity in mind for all players</li>
+                </ul>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.4rem;">Our Mission</h3>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    We believe that gaming should be accessible, fair, and fun for everyone. Our platform preserves the pure essence of Rock Paper Scissors while adding modern features that enhance the experience. Whether you're playing casually with friends or competing seriously for the top spot, our platform provides the perfect environment for your gaming needs.
+                </p>
+
+                <p style="margin-bottom: 0; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    Join us in celebrating this timeless game. Start playing today and become part of a community that spans generations and cultures. Rock Paper Scissors isn't just a game - it's a universal language of fair play and quick decisions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" style="padding: 60px 2rem;">
+        <div class="about-container">
+            <h2>About Rock Paper Scissors</h2>
+            <div style="max-width: 1000px; margin: 0 auto; text-align: left;">
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    Rock Paper Scissors, also known as Roshambo or by its Japanese name "Janken," has a rich history that spans centuries and cultures. While the exact origins are debated, the game has evolved from ancient hand games to become a universal symbol of decision-making and fair play.
+                </p>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.4rem;">Ancient Origins</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    The earliest known version of the game dates back to ancient China during the Han Dynasty (206 BC - 220 AD), where it was called "shoushiling." This early form involved hand gestures representing different animals or objects. The game spread through Asia, reaching Japan by the 17th century where it became known as "Janken" and gained immense popularity.
+                </p>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.4rem;">Western Adoption</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    The game arrived in Europe through various trade routes and cultural exchanges. By the 19th century, it had evolved into the familiar Rock-Paper-Scissors format we know today. The modern rules were standardized in the early 20th century and have remained largely unchanged since.
+                </p>
+
+                <h3 style="color: #ffffff; margin-bottom: 1rem; font-size: 1.4rem;">Global Phenomenon</h3>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    Today, Rock Paper Scissors is played worldwide and has become more than just a children's game. It's used in business decisions, sports psychology, and even appears in popular culture, from movies to television shows. The game's simplicity and fairness make it a perfect tool for resolving disputes and making quick decisions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 2rem; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>Ready to Join the Community?</h2>
+            <p>Experience the perfect blend of tradition and technology. Start your Rock Paper Scissors journey today!</p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('game') }}" class="cta-button">Start Playing</a>
+                    <a href="{{ url_for('leaderboard') }}" class="cta-button" style="background: linear-gradient(45deg, #4ecdc4, #ff6b6b);">View Leaderboard</a>
+                {% else %}
+                    <a href="{{ url_for('signup') }}" class="cta-button">Create Account</a>
+                    <a href="{{ url_for('learn') }}" class="cta-button" style="background: linear-gradient(45deg, #4ecdc4, #ff6b6b);">Learn to Play</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rock Paper Scissors</h3>
+                    <p>The ultimate online strategy game.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}#features">Features</a></li>
+                        <li><a href="{{ url_for('index') }}#about">About</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rock Paper Scissors Game. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

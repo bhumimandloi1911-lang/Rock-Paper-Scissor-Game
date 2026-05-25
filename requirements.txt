@@ -1,0 +1,6 @@
+Flask
+Flask-WTF
+Flask-SocketIO
+Werkzeug
+email-validator
+python-socketio

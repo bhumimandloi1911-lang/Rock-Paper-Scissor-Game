@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rock Paper Scissors - Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>Rock Paper Scissors</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('game') }}">Play</a></li>
+                    <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+                    <li><a href="{{ url_for('achievements') }}">Achievements</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <span class="welcome-user">Welcome, {{ session.get('username', 'User') }}!</span>
+                    <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+                    <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="game-container">
+        <h1>Rock 🪨 Paper 📄 Scissors ✂️</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+<div class="game-mode-selector">
+            <button id="singlePlayerBtn" class="mode-btn active" onclick="setGameMode('single')">Single Player</button>
+            <button id="multiPlayerBtn" class="mode-btn" onclick="setGameMode('multi')">Multiplayer</button>
+        </div>
+        
+        <div class="multiplayer-controls hidden">
+            <button onclick="quickMatch()" class="mode-btn quick-match">Quick Match</button>
+            <button onclick="createPrivateGame()" class="mode-btn private-game">Create Private Game</button>
+            <div class="private-join">
+                <input type="text" id="gameIdInput" placeholder="Enter game ID or paste link" style="width: 250px; padding: 8px; margin-right: 10px;">
+                <button onclick="joinById()" class="mode-btn">Join Private</button>
+            </div>
+        </div>
+
+        <div id="singlePlayerMode" class="game-mode">
+            <div class="buttons">
+                <button onclick="playGame('rock')"><img src="{{ url_for('static', filename='images/rock.svg') }}" alt="Rock" style="width: 50px; height: 50px;"> Rock</button>
+                <button onclick="playGame('paper')"><img src="{{ url_for('static', filename='images/paper.svg') }}" alt="Paper" style="width: 50px; height: 50px;"> Paper</button>
+                <button onclick="playGame('scissors')"><img src="{{ url_for('static', filename='images/scissors.svg') }}" alt="Scissors" style="width: 50px; height: 50px;"> Scissors</button>
+            </div>
+
+            <div class="result">
+                <p id="userChoice"></p>
+                <p id="computerChoice"></p>
+                <h2 id="gameResult"></h2>
+            </div>
+        </div>
+
+        <div id="multiPlayerMode" class="game-mode hidden">
+        <div id="waitingRoom">
+                <h2>Waiting for opponent...</h2>
+                <div class="spinner"></div>
+                <p>You're in the queue. We'll match you with another player soon!</p>
+                <div class="waiting-animation">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <div id="gameRoom" class="hidden">
+                <h2>Playing against: <span id="opponentName"></span></h2>
+                <div class="buttons">
+                    <button onclick="makeMultiChoice('rock')"><img src="{{ url_for('static', filename='images/rock.svg') }}" alt="Rock" style="width: 50px; height: 50px;"> Rock</button>
+                    <button onclick="makeMultiChoice('paper')"><img src="{{ url_for('static', filename='images/paper.svg') }}" alt="Paper" style="width: 50px; height: 50px;"> Paper</button>
+                    <button onclick="makeMultiChoice('scissors')"><img src="{{ url_for('static', filename='images/scissors.svg') }}" alt="Scissors" style="width: 50px; height: 50px;"> Scissors</button>
+                </div>
+
+                <div class="result">
+                    <p>Your choice: <span id="yourChoice"></span></p>
+                    <p>Opponent's choice: <span id="opponentChoice"></span></p>
+                    <h2 id="multiGameResult"></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

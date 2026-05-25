@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Rock Paper Scissors - Easy Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><a href="{{ url_for('index') }}" style="color: inherit; text-decoration: none;">Rock Paper Scissors</a></h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('index') }}#features">Features</a></li>
+                    <li><a href="{{ url_for('index') }}#about">About</a></li>
+                    {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+                    {% endif %}
+                </ul>
+                <div class="nav-auth">
+                    {% if session.get('user_id') %}
+                        <span class="welcome-user">Welcome, {{ session.get('username', 'User') }}!</span>
+                        <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+                        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+                        <a href="{{ url_for('signup') }}" class="nav-btn primary">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="padding: 100px 2rem 60px;">
+        <div class="hero-container">
+            <h1>Learn Rock Paper Scissors in Minutes</h1>
+            <p>Master the game with our simple step-by-step guide. Perfect for beginners!</p>
+        </div>
+    </section>
+
+    <section class="features" style="padding: 60px 2rem;">
+        <div class="features-container">
+            <h2>How to Play</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✋</div>
+                    <h3>Rock</h3>
+                    <p>Rock crushes Scissors. Choose this to beat Scissors!</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📄</div>
+                    <h3>Paper</h3>
+                    <p>Paper covers Rock. Choose this to beat Rock!</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✂️</div>
+                    <h3>Scissors</h3>
+                    <p>Scissors cuts Paper. Choose this to beat Paper!</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤔</div>
+                    <h3>Strategy Tip</h3>
+                    <p>Try to predict what your opponent will choose and counter it!</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Practice Mode</h3>
+                    <p>Play against the computer to hone your skills before multiplayer!</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Earn Achievements</h3>
+                    <p>Unlock badges and track your progress as you play more games!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" style="padding: 60px 2rem;">
+        <div class="about-container">
+            <h2>Quick Rules</h2>
+            <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <h3>Basic Rules:</h3>
+                <ul style="color: #666666; line-height: 1.8;">
+                    <li>Both players choose Rock, Paper, or Scissors simultaneously</li>
+                    <li>Rock beats Scissors</li>
+                    <li>Paper beats Rock</li>
+                    <li>Scissors beats Paper</li>
+                    <li>If both choose the same, it's a tie</li>
+                </ul>
+                <br>
+                <h3>Pro Tips:</h3>
+                <ul style="color: #666666; line-height: 1.8;">
+                    <li>Watch your opponent's patterns</li>
+                    <li>Mix up your choices to stay unpredictable</li>
+                    <li>Practice against the computer first</li>
+                    <li>Have fun and stay fair!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 2rem; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>Ready to Play?</h2>
+            <p>Now that you know the rules, start playing and have fun!</p>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('game') }}" class="cta-button">Start Playing</a>
+            {% else %}
+                <a href="{{ url_for('signup') }}" class="cta-button">Create Account & Play</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rock Paper Scissors</h3>
+                    <p>The ultimate online strategy game.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}#features">Features</a></li>
+                        <li><a href="{{ url_for('index') }}#about">About</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rock Paper Scissors Game. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
